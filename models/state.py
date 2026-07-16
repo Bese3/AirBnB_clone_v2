@@ -32,8 +32,7 @@ class State(BaseModel, Base):
             with a specific state.
             """
             from models import storage
-            city_list = []
-            for city in list(storage.all(City).values()):
-                if city.state_id == self.id:
-                    city_list.append(city)
-            return city_list
+            # Optimization: Use list comprehension instead of loop + append
+            # for faster C-level iteration and reduced memory overhead
+            return [city for city in storage.all(City).values()
+                    if city.state_id == self.id]
