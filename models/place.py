@@ -62,11 +62,10 @@ class Place(BaseModel, Base):
             The function "reviews" returns a list of reviews
             associated with a specific place.
             """
-            my_list = []
-            for i in storage.all(Review).values():
-                if i.place_id == self.id:
-                    my_list.append(i)
-            return my_list
+            # Optimization: List comprehension provides faster filtering
+            # by avoiding append() overhead in Python loop
+            return [review for review in storage.all(Review).values()
+                    if review.place_id == self.id]
 
         @property
         def amenities(self):
@@ -74,11 +73,11 @@ class Place(BaseModel, Base):
             The function "amenities" returns a list of amenities
             based on their IDs.
             """
-            my_list = []
-            for i, j in storage.all(Amenity).items():
-                if i in self.amenity_ids.keys():
-                    my_list.append(j)
-            return my_list
+            all_amenities = storage.all(Amenity)
+            # Optimization: Direct dictionary lookup (O(M)) is much faster
+            # than iterating over all values and doing 'in keys()' (O(N*M))
+            return [all_amenities[i] for i in self.amenity_ids
+                    if i in all_amenities]
 
         @amenities.setter
         def amenities(self, value=None):
