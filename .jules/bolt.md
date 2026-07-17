@@ -1,0 +1,3 @@
+## 2024-05-15 - O(1) Dictionary Lookup Replaces O(N) Iteration for Deletion
+**Learning:** Checking membership with `obj in dict.values()` is O(N) because it creates a view (or list) and scans it. Furthermore, iterating over `dict.items()` to find an object by value to delete it is also O(N). When the dictionary keys are deterministic (like `<class_name>.<id>`), we can construct the key directly from the object and perform an O(1) check and deletion using `del dict[key]`.
+**Action:** Always reconstruct deterministic keys for lookups or deletions instead of iterating through a dictionary's values or items, especially in storage engines handling potentially large datasets.
