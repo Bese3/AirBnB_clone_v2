@@ -60,14 +60,14 @@ class FileStorage:
         a dictionary if it exists.
 
         """
-        if obj is None or obj not in self.__objects.values():
-            # print(self.__objects)
-            return
-        for ke, ob in FileStorage.__objects.items():
-            if ob is obj:
-                del FileStorage.__objects[ke]
-                FileStorage.save(obj)
-                break
+        if obj is not None:
+            # ⚡ Bolt Optimization: O(1) delete instead of O(N) iteration
+            # Generates deterministic key instead of scanning dict values/keys
+            key = "{}.{}".format(obj.__class__.__name__, obj.id)
+            if key in FileStorage.__objects:
+                del FileStorage.__objects[key]
+                # Preserve original behavior of calling save() on delete match
+                self.save()
 
     def close(self):
         """
