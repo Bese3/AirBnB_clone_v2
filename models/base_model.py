@@ -53,7 +53,7 @@ class BaseModel:
 
     def __str__(self):
         """Returns a string representation of the instance"""
-        cls = (str(type(self)).split('.')[-1]).split('\'')[0]
+        cls = self.__class__.__name__
         my_dic = {}
         # for k, v in self.to_dict(iso=False).items():
         #     if k != '__class__':
@@ -74,8 +74,8 @@ class BaseModel:
         """Convert instance into dict format"""
         dictionary = {}
         dictionary.update(self.__dict__)
-        dictionary.update({'__class__':
-                          (str(type(self)).split('.')[-1]).split('\'')[0]})
+        # ⚡ Bolt: Optimize class name resolution (avoid slow string parsing)
+        dictionary['__class__'] = self.__class__.__name__
         if iso:
             dictionary['created_at'] = self.created_at.isoformat()
             dictionary['updated_at'] = self.updated_at.isoformat()
