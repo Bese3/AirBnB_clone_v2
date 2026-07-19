@@ -1,0 +1,3 @@
+## 2024-05-17 - [Class Name Resolution and Object Storage Performance]
+**Learning:** Parsing `str(type(self))` with string splits to resolve the class name is a significant bottleneck compared to `self.__class__.__name__`. Additionally, `FileStorage.new` calling `.to_dict()` and `.update()` on the `__objects` dictionary when storing a new instance generates massive overhead.
+**Action:** Always favor native attribute access `__class__.__name__` over parsing Python type strings. Use direct dictionary assignment (e.g., `dict[key] = val`) over `.update({key: val})` when inserting single items, and avoid triggering expensive serialization functions like `.to_dict()` unnecessarily during simple dictionary insertion operations.
