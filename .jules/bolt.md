@@ -1,0 +1,4 @@
+
+## 2024-07-23 - Avoid Object Serialization for Attribute Access and Use `__class__.__name__`
+**Learning:** Extracting an object's class name using `(str(type(self)).split('.')[-1]).split('\'')[0]` is highly inefficient compared to simply using `self.__class__.__name__`. In a simple benchmark, `__class__.__name__` is more than 10x faster. Additionally, calling an expensive method like `to_dict()` just to access a single attribute like the class name inside a frequently called method (like `FileStorage.new`) introduces significant, unnecessary overhead.
+**Action:** When working in Python codebases, prefer direct attribute access like `obj.__class__.__name__` over parsing type strings. Always audit frequent operations for unnecessary object serialization/dictionary conversion, especially when only a single property is required.
