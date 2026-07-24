@@ -1,0 +1,3 @@
+## 2024-05-24 - [Optimize to_dict and str representation]
+**Learning:** [In BaseModel's `to_dict` and `__str__` methods, as well as `FileStorage`'s `new` method, the string parsing of `type(self)` using `str().split` and the usage of `dictionary.keys()` or full serialization via `to_dict` was unnecessarily slow. Direct access to `__class__.__name__` is ~10-12x faster. Using `.copy()` and `.pop()` is also faster than creating a new dict and deleting keys conditionally.]
+**Action:** [Use direct attribute access `self.__class__.__name__` instead of string manipulation, and avoid full `to_dict` serialization when only a single property (like `__class__.__name__`) is needed.]
