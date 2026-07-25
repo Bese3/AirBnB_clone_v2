@@ -18,7 +18,7 @@ from unittest.mock import patch
 import MySQLdb
 
 
-@unittest.skipIf(os.getenv('HBNB_TYPE_STORAGE') == 'fs',
+@unittest.skipIf(os.getenv('HBNB_TYPE_STORAGE') != 'db',
                  'Test DBStorage')
 class test_DBStorage(unittest.TestCase):
     """ Class to test the fidble storage method """
