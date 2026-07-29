@@ -53,7 +53,9 @@ class BaseModel:
 
     def __str__(self):
         """Returns a string representation of the instance"""
-        cls = (str(type(self)).split('.')[-1]).split('\'')[0]
+        # Bolt optimization: Using direct attribute access `self.__class__.__name__`
+        # is significantly faster than parsing the string representation of type(self)
+        cls = self.__class__.__name__
         my_dic = {}
         # for k, v in self.to_dict(iso=False).items():
         #     if k != '__class__':
